@@ -4,6 +4,7 @@ import 'dotenv/config'
 import connectDB from './config/mongodb.js'
 import connectCloudinary from './config/cloudinary.js'
 import userRouter from './routes/userRoute.js'
+import productRoter from './routes/productRout.js'
 
 //App config
 
@@ -26,6 +27,7 @@ app.get('/',(req,res)=>{
 })
 
 app.use('/api/user',userRouter)
+app.use('/api/product',productRoter)
 
 app.listen(port,()=>{
   console.log("Server start on port : "+port)
