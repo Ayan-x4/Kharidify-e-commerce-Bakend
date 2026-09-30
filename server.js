@@ -5,6 +5,7 @@ import connectDB from './config/mongodb.js'
 import connectCloudinary from "./config/cloudinary.js";
 import userRouter from './routes/userRoute.js'
 import productRoter from './routes/productRoute.js'
+import cartRouter from './routes/cartRoute.js';
 
 //App config
 
@@ -27,6 +28,7 @@ app.get('/',(req,res)=>{
 
 app.use('/api/user',userRouter)
 app.use('/api/product',productRoter)
+app.use('/api/cart',cartRouter)
 
 app.listen(port,()=>{
   console.log("Server start on port : "+port)
