@@ -50,7 +50,14 @@ const allOrders = async(req,res)=>{
 //user Order data for frontend
 
 const userOrders = async(req,res)=>{
-
+  try {
+    const {userId} = req.body
+    const orders = await orderModel.find()
+    res.json({success:true,orders})
+  } catch (error) {
+    console.log(error)
+    res.json({success:false,message:error.message})
+  }
 }
 
 //Update order Status From Adminn panel
