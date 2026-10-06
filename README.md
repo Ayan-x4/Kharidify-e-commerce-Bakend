@@ -396,5 +396,5 @@ MongoDB also generates `_id` values. Product and order dates are stored as numer
 
 ## Related Applications
 
-- [Frontend](../Frontend) — Customer-facing Kharidify storefront.
-- [Admin](../Admin) — Product and order management dashboard.
+- [Frontend](https://github.com/Ayan-x4/Kharidify-e-commerce-Frontend) — Customer-facing Kharidify storefront.
+- [Admin](https://github.com/Ayan-x4/Kharidify-e-commerce-Admin) — Product and order management dashboard.
