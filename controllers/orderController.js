@@ -44,7 +44,13 @@ const placeOrderRazorpay = async(req,res)=>{
 // All orders Data for admin panel
 
 const allOrders = async(req,res)=>{
-
+  try {
+    const orders = await orderModel.find({})
+    res.json({success:true,orders})
+  } catch (error) {
+     console.log(error)
+    res.json({success:false,message:error.message})
+  }
 }
 
 //user Order data for frontend
@@ -52,7 +58,7 @@ const allOrders = async(req,res)=>{
 const userOrders = async(req,res)=>{
   try {
     const {userId} = req.body
-    const orders = await orderModel.find()
+    const orders = await orderModel.find({ userId })
     res.json({success:true,orders})
   } catch (error) {
     console.log(error)
@@ -63,7 +69,17 @@ const userOrders = async(req,res)=>{
 //Update order Status From Adminn panel
 
 const updateStatus = async(req,res)=>{
+  try {
+    const {orderId,status} = req.body
 
+    await orderModel.findByIdAndUpdate(orderId,{status})
+    res.json({success:true,message:"Status Updated"})
+
+    
+  } catch (error) {
+    console.log(error)
+    res.json({success:false,message:error.message})
+  }
 }
 
 export {placeOrder,placeOrderStripe,placeOrderRazorpay,allOrders,userOrders,updateStatus}
